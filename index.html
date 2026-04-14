@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF AI - Intelligent Document Assistant</title>
+    <meta name="description" content="Engage in a conversation with your PDF documents using our advanced AI-powered chatbot.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Background Elements -->
+        <div class="glow-sphere sphere-1"></div>
+        <div class="glow-sphere sphere-2"></div>
+        
+        <nav>
+            <div class="logo">
+                <span class="logo-icon">Sparkles</span>
+                <h1>Aether<span>PDF</span></h1>
+            </div>
+            <div class="nav-links">
+                <button id="reset-btn" class="secondary-btn" style="display: none;">New Chat</button>
+            </div>
+        </nav>
+
+        <main>
+            <!-- Upload Section -->
+            <section id="upload-section" class="active">
+                <div class="hero-content">
+                    <h2 class="animate-up">Talk to your <span>Documents</span></h2>
+                    <p class="animate-up delay-1">Upload any PDF and ask questions. Our AI will analyze the content and provide instant, accurate answers.</p>
+                    
+                    <div class="upload-container animate-up delay-2" id="drop-zone">
+                        <input type="file" id="file-input" accept=".pdf" hidden>
+                        <div class="upload-card">
+                            <div class="upload-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                                </svg>
+                            </div>
+                            <h3>Drop your PDF here</h3>
+                            <p>or click to browse from your device</p>
+                            <button class="primary-btn" id="browse-btn">Select File</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat Section -->
+            <section id="chat-section">
+                <div class="chat-container">
+                    <div class="chat-sidebar">
+                        <div class="file-info-header">
+                            <div class="file-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
+                                </svg>
+                            </div>
+                            <div class="file-meta">
+                                <h4 id="current-filename">document.pdf</h4>
+                                <span id="page-count">0 pages</span>
+                            </div>
+                        </div>
+                        <div class="file-status">
+                            <div class="status-badge">AI Analysis Ready</div>
+                        </div>
+                        <div class="sidebar-tips">
+                            <h5>Try asking:</h5>
+                            <ul id="suggestions-list">
+                                <li>"What is the main summary of this document?"</li>
+                                <li>"What are the key points?"</li>
+                                <li>"Are there any specific dates mentioned?"</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-main">
+                        <div id="chat-messages" class="messages-area">
+                            <div class="message ai-message">
+                                <div class="message-content">
+                                    Hello! I've analyzed your document. What would you like to know about it?
+                                </div>
+                                <div class="message-time">Just now</div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-wrapper">
+                            <div class="chat-input-container">
+                                <textarea id="chat-input" placeholder="Ask a question about your PDF..." rows="1"></textarea>
+                                <button id="send-btn" disabled>
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M2,21L23,12L2,3V10L17,12L2,14V21Z" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div id="loader" class="loader-overlay">
+            <div class="loader-content">
+                <div class="spinner"></div>
+                <p>Analyzing document with AI...</p>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
